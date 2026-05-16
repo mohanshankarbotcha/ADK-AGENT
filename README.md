@@ -50,16 +50,17 @@ Open the browser UI, select `student_assistant`, and chat with the agent.
 
 ## Deploy On Render
 
-This repo includes `render.yaml` and `render_start.py` for Render deployment.
+This repo includes `render.yaml` and `render_app.py` for Render deployment.
 The wrapper binds to `0.0.0.0` and reads Render's dynamic `PORT` environment
 variable. It also exposes `GET /` and `HEAD /` as health checks returning a
-running status while keeping ADK Web available at `/dev-ui/`.
+running status, plus `GET /health`, while keeping ADK Web available at
+`/dev-ui/`.
 
 Render settings:
 
 ```bash
 Build Command: pip install -r requirements.txt
-Start Command: python render_start.py
+Start Command: uvicorn render_app:app --host 0.0.0.0 --port $PORT
 ```
 
 Required environment variable:
