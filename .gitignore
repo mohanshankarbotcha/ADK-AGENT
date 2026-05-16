@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+adk-web.*.log
+student_assistant/tasks.db
