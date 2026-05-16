@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: adk-student-assistant
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python render_start.py
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_GENAI_USE_VERTEXAI
+        value: "FALSE"
+      - key: GOOGLE_ADK_MODEL
+        value: gemini-flash-latest
+      - key: STUDENT_ASSISTANT_DB_PATH
+        value: /tmp/student_assistant_tasks.db

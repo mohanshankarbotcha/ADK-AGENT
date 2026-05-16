@@ -48,6 +48,26 @@ adk web --port 8000
 
 Open the browser UI, select `student_assistant`, and chat with the agent.
 
+## Deploy On Render
+
+This repo includes `render.yaml` and `render_start.py` for Render deployment.
+The wrapper binds to `0.0.0.0` and reads Render's dynamic `PORT` environment
+variable. It also exposes `GET /` and `HEAD /` as health checks returning a
+running status while keeping ADK Web available at `/dev-ui/`.
+
+Render settings:
+
+```bash
+Build Command: pip install -r requirements.txt
+Start Command: python render_start.py
+```
+
+Required environment variable:
+
+```text
+GOOGLE_API_KEY=your_real_key_here
+```
+
 ## Run From The CLI
 
 ```powershell
@@ -83,4 +103,3 @@ The tests cover deterministic code paths: safe arithmetic, SQLite persistence, c
 - SQLite persistence: `initialize_db`, `add_task_db`, `get_tasks_db`
 - Runner: reusable `StudentAssistantRuntime` plus CLI REPL
 - ADK Web: package exposes `root_agent` through `student_assistant/agent.py`
-

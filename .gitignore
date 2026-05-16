@@ -3,4 +3,5 @@ __pycache__/
 .pytest_cache/
 *.pyc
 adk-web.*.log
+render-start.*.log
 student_assistant/tasks.db
